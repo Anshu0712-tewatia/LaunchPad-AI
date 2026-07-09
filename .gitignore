@@ -1,0 +1,23 @@
+# Virtual Environment
+venv/
+.env
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Environment variables
+.env
+
+# Database
+*.db
+
+# VS Code settings
+.vscode/
+
+# macOS
+.DS_Store
+
+__pycache__/
+*.sqlite3
+.idea/

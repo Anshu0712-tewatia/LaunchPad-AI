@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LaunchPad AI</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+    <nav class="app-nav">
+        <div class="brand">
+            <span class="brand-mark">L</span>
+            <span>LaunchPad <strong>AI</strong></span>
+        </div>
+
+        <div class="nav-links" aria-label="Main navigation">
+            <button class="nav-link active" data-view="dashboard" type="button">Dashboard</button>
+            <button class="nav-link" data-view="validate" type="button">Validate Idea</button>
+            <button class="nav-link" data-view="history" type="button">History</button>
+        </div>
+
+        <div class="nav-actions">
+            <div class="profile-pill">
+                <span>L</span>
+                <div>
+                    <strong>Local Founder</strong>
+                    <small>Student Entrepreneur</small>
+                </div>
+            </div>
+            <button class="primary-action" data-view="validate" type="button">+ New Idea</button>
+        </div>
+    </nav>
+
+    <main class="app-shell">
+        <section id="dashboardView" class="view active-view">
+            <div class="welcome-panel">
+                <div>
+                    <h1>Welcome back, <span>Local Founder!</span></h1>
+                    <p><strong>Student Entrepreneur</strong> Track, analyze, and grow your startup portfolio.</p>
+                </div>
+                <button class="primary-action" data-view="validate" type="button">+ Validate New Idea</button>
+            </div>
+
+            <div class="stat-grid">
+                <article class="stat-card blue">
+                    <strong id="totalIdeas">0</strong>
+                    <span>Total Ideas</span>
+                    <small>All submissions</small>
+                </article>
+                <article class="stat-card green">
+                    <strong id="analyzedIdeas">0</strong>
+                    <span>Analyzed</span>
+                    <small>AI reports ready</small>
+                </article>
+                <article class="stat-card purple">
+                    <strong id="avgScore">0</strong>
+                    <span>Avg. Score</span>
+                    <small>Out of 100</small>
+                </article>
+                <article class="stat-card amber">
+                    <strong id="bestScore">0</strong>
+                    <span>Best Score</span>
+                    <small>Your top idea</small>
+                </article>
+            </div>
+
+            <div class="dashboard-grid">
+                <article class="panel wide-panel">
+                    <div class="panel-title">
+                        <h2>Validation Score Trend</h2>
+                        <p>Your recent idea scores over time</p>
+                    </div>
+                    <div id="trendContent" class="empty-state">
+                        <span class="empty-icon">|||</span>
+                        <p>No analyzed ideas yet. <button data-view="validate" type="button">Submit your first idea!</button></p>
+                    </div>
+                </article>
+
+                <div class="side-stack">
+                    <article class="panel">
+                        <div class="panel-title">
+                            <h2>Category Mix</h2>
+                        </div>
+                        <div id="categoryContent" class="empty-state compact">
+                            <span class="empty-icon">O</span>
+                            <p>Submit ideas to see your category distribution.</p>
+                        </div>
+                    </article>
+
+                    <article class="panel quick-actions">
+                        <div class="panel-title">
+                            <h2>Quick Actions</h2>
+                        </div>
+                        <button data-view="validate" type="button">Validate a new startup idea</button>
+                        <button data-view="history" type="button">View analysis history</button>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="validateView" class="view">
+            <div class="page-heading">
+                <p><button data-view="dashboard" type="button">Dashboard</button> / Validate Idea</p>
+                <h1>Validate Your Startup Idea</h1>
+                <span>Fill in the form below. Our AI will analyze your idea across multiple business dimensions.</span>
+            </div>
+
+            <div class="form-layout">
+                <form id="startupForm" class="panel idea-form" novalidate>
+                    <div class="form-section-title">
+                        <span>1</span>
+                        <div>
+                            <h2>Core Idea Details</h2>
+                            <p>Tell us about your startup concept</p>
+                        </div>
+                    </div>
+
+                    <div class="form-body">
+                        <label for="startupName">Startup / Idea Name <strong>*</strong></label>
+                        <input id="startupName" type="text" placeholder="Enter a clear, memorable name">
+
+                        <div class="two-column">
+                            <div>
+                                <label for="industry">Business Category <strong>*</strong></label>
+                                <input id="industry" type="text" placeholder="HealthTech, FinTech, EdTech">
+                            </div>
+                            <div>
+                                <label for="businessModel">Current Stage</label>
+                                <input id="businessModel" type="text" placeholder="Validation, MVP, Launch">
+                            </div>
+                        </div>
+
+                        <label for="startupIdea">Idea Description <strong>*</strong></label>
+                        <textarea id="startupIdea" rows="5" placeholder="Describe the startup idea, problem, and solution"></textarea>
+                        <small>Minimum 30 characters helps AI produce a meaningful analysis.</small>
+
+                        <label for="targetAudience">Target Audience</label>
+                        <input id="targetAudience" type="text" placeholder="Who are your customers?">
+
+                        <label for="keyFeatures">Key Features</label>
+                        <textarea id="keyFeatures" rows="3" placeholder="Mention important features or services"></textarea>
+
+                        <div id="formMessage" class="form-message" role="alert"></div>
+
+                        <button id="analyzeButton" class="primary-action full-width" type="submit">
+                            Generate AI Analysis
+                        </button>
+                    </div>
+                </form>
+
+                <aside class="form-sidebar">
+                    <article class="panel checklist">
+                        <h2>What AI Generates</h2>
+                        <ul>
+                            <li>Viability & Market Scores</li>
+                            <li>Full SWOT Analysis</li>
+                            <li>Market Gap Analysis</li>
+                            <li>Target Audience Insights</li>
+                            <li>Competitor Intelligence</li>
+                            <li>Growth & Marketing Plan</li>
+                            <li>Launch Roadmap</li>
+                            <li>Pitch Deck Outline</li>
+                        </ul>
+                    </article>
+
+                    <article class="panel tips">
+                        <h2>Tips for Better Analysis</h2>
+                        <p>Use clear details about the customer problem, solution, audience, and business model.</p>
+                    </article>
+                </aside>
+            </div>
+        </section>
+
+        <section id="historyView" class="view">
+            <div class="page-heading action-heading">
+                <div>
+                    <p><button data-view="dashboard" type="button">Dashboard</button> / History</p>
+                    <h1>Idea History</h1>
+                    <span>All your validated startup concepts - track, compare, and revisit.</span>
+                </div>
+                <button class="primary-action" data-view="validate" type="button">+ Validate New Idea</button>
+            </div>
+
+            <div id="historyList" class="history-grid"></div>
+        </section>
+
+        <section id="reportView" class="view">
+            <div class="page-heading action-heading">
+                <div>
+                    <p><button data-view="dashboard" type="button">Dashboard</button> / <button data-view="history" type="button">History</button> / Analysis</p>
+                    <div class="tag-row">
+                        <span id="reportCategory">Startup</span>
+                        <span>Validation</span>
+                    </div>
+                    <h1 id="reportTitle">Startup Analysis</h1>
+                    <span id="reportDate">Analysis report</span>
+                </div>
+                <div class="report-actions">
+                    <button class="secondary-action" id="reanalyzeButton" type="button">Re-analyze</button>
+                    <button class="primary-action" data-view="validate" type="button">+ New Idea</button>
+                </div>
+            </div>
+
+            <div class="score-grid">
+                <article class="score-card active">
+                    <span id="overallScore">0</span>
+                    <strong>Overall</strong>
+                    <small>GOOD</small>
+                </article>
+                <article class="score-card">
+                    <span id="viabilityScore">0</span>
+                    <strong>Viability</strong>
+                    <small>GOOD</small>
+                </article>
+                <article class="score-card">
+                    <span id="marketScore">0</span>
+                    <strong>Market Fit</strong>
+                    <small>GOOD</small>
+                </article>
+                <article class="score-card">
+                    <span id="innovationScore">0</span>
+                    <strong>Innovation</strong>
+                    <small>GOOD</small>
+                </article>
+                <article class="score-card">
+                    <span id="executionScore">0</span>
+                    <strong>Execution</strong>
+                    <small>GOOD</small>
+                </article>
+            </div>
+
+            <article class="panel report-panel">
+                <h2>Executive Summary</h2>
+                <p id="executiveSummary">Submit a startup idea to generate an executive summary.</p>
+            </article>
+
+            <article class="panel report-panel">
+                <h2>SWOT Analysis</h2>
+                <div class="swot-grid">
+                    <div class="swot-box strength">
+                        <h3>Strengths</h3>
+                        <pre id="strengthsResult">Your strengths will appear here.</pre>
+                    </div>
+                    <div class="swot-box weakness">
+                        <h3>Weaknesses</h3>
+                        <pre id="weaknessesResult">Your weaknesses will appear here.</pre>
+                    </div>
+                    <div class="swot-box opportunity">
+                        <h3>Opportunities</h3>
+                        <pre id="opportunitiesResult">Your opportunities will appear here.</pre>
+                    </div>
+                    <div class="swot-box threat">
+                        <h3>Threats</h3>
+                        <pre id="threatsResult">Your threats will appear here.</pre>
+                    </div>
+                </div>
+            </article>
+
+            <div class="analysis-grid">
+                <article class="panel report-panel">
+                    <h2>Startup Validation</h2>
+                    <pre id="validationResult">Your startup validation will appear here.</pre>
+                </article>
+
+                <article class="panel report-panel">
+                    <h2>Market Analysis</h2>
+                    <pre id="marketResult">Your market analysis will appear here.</pre>
+                </article>
+
+                <article class="panel report-panel">
+                    <h2>Recommendations</h2>
+                    <pre id="recommendationResult">Your recommendations will appear here.</pre>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 LaunchPad AI | AI Startup Validation Platform</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+
+</html>
